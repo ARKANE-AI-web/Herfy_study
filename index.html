@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دراسة الجدوى التفصيلية — هرفي OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0f1916;
+    --bg-card: #162421;
+    --bg-soft: #1d2e2a;
+    --ink: #e8f0ed;
+    --ink-soft: #b8c8c2;
+    --ink-mute: #7a8b85;
+    --teal: #4dd4ac;
+    --teal-deep: #2ba87f;
+    --emerald: #1a5f4a;
+    --amber: #f5b342;
+    --rose: #e87a6b;
+    --line: rgba(232, 240, 237, 0.1);
+    --line-soft: rgba(232, 240, 237, 0.05);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.85;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* COVER */
+  .cover {
+    min-height: 100vh;
+    padding: 50px 24px 40px;
+    background:
+      radial-gradient(circle at 0% 100%, rgba(77, 212, 172, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 100% 0%, rgba(245, 179, 66, 0.06) 0%, transparent 50%),
+      var(--bg);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: 30%;
+    right: -50%;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--teal), transparent);
+    opacity: 0.3;
+  }
+
+  .cover-header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 2;
+  }
+  .cover-arkane {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--teal);
+    letter-spacing: 0.2em;
+  }
+  .cover-arkane-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--teal);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--teal);
+  }
+  .cover-recipient {
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  .cover-main {
+    z-index: 2;
+    padding: 40px 0;
+  }
+  .cover-tag {
+    display: inline-block;
+    padding: 7px 14px;
+    border: 1px solid var(--teal);
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    margin-bottom: 28px;
+    border-radius: 4px;
+  }
+  .cover-title {
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .cover-divider {
+    width: 80px;
+    height: 3px;
+    background: var(--teal);
+    margin: 24px 0;
+    box-shadow: 0 0 16px var(--teal);
+  }
+  .cover-subtitle {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+  .cover-subtitle strong {
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  .cover-bottom {
+    z-index: 2;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .cover-meta-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .cover-meta-label {
+    display: block;
+    font-size: 11px;
+    color: var(--teal);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .cover-meta-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .cover-page {
+    margin-top: 14px;
+    text-align: left;
+    font-size: 11px;
+    color: var(--ink-mute);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+  }
+
+  /* SECTIONS */
+  .container {
+    padding: 60px 24px;
+    max-width: 100%;
+  }
+  .section {
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .section.darker { background: #0a1310; }
+  .section.glow {
+    background:
+      radial-gradient(ellipse at top, rgba(77, 212, 172, 0.06) 0%, transparent 60%),
+      var(--bg);
+  }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--teal);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    margin-bottom: 18px;
+  }
+  .section-tag::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--teal);
+  }
+
+  .h-large {
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+  .h-large .accent { color: var(--teal); }
+  .h-large .amber { color: var(--amber); }
+
+  .lead {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--ink-soft);
+    font-weight: 400;
+    margin-bottom: 24px;
+  }
+
+  h3 {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 32px 0 14px;
+    color: var(--ink);
+  }
+  h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 22px 0 10px;
+    color: var(--teal);
+  }
+  p { margin-bottom: 14px; font-size: 16px; line-height: 1.85; color: var(--ink-soft); }
+  strong { font-weight: 700; color: var(--ink); }
+  ul, ol { margin: 14px 0; padding-right: 24px; }
+  li { margin-bottom: 8px; font-size: 16px; line-height: 1.75; color: var(--ink-soft); }
+
+  /* TOC */
+  .toc-list { margin: 22px 0; }
+  .toc-item {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--bg-card);
+    margin-bottom: 8px;
+    border-right: 3px solid var(--teal);
+    border-radius: 4px;
+  }
+  .toc-num {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--teal);
+    min-width: 30px;
+  }
+  .toc-text { font-size: 14px; flex: 1; font-weight: 600; color: var(--ink); }
+
+  /* EXEC CARDS */
+  .exec-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 22px 0;
+  }
+  .exec-card {
+    padding: 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-right: 4px solid var(--teal);
+    border-radius: 4px;
+  }
+  .exec-card-num {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--teal);
+    line-height: 1;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+  .exec-card-num .unit {
+    font-size: 16px;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+  .exec-card-label {
+    font-weight: 800;
+    font-size: 16px;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .exec-card-desc {
+    font-size: 14px;
+    color: var(--ink-mute);
+    line-height: 1.6;
+  }
+
+  /* CHART CONTAINER */
+  .chart-block {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 20px 16px;
+    margin: 22px 0;
+    border-top: 3px solid var(--teal);
+  }
+  .chart-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .chart-subtitle {
+    font-size: 13px;
+    color: var(--ink-mute);
+    margin-bottom: 18px;
+  }
+  .chart-canvas-wrap {
+    position: relative;
+    height: 300px;
+    width: 100%;
+  }
+  @media (min-width: 768px) {
+    .chart-canvas-wrap { height: 380px; }
+  }
+
+  /* TABLES */
+  .data-table {
+    background: var(--bg-card);
+    margin: 18px 0;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .data-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--line-soft);
+    padding: 13px 16px;
+    gap: 12px;
+  }
+  .data-row:last-child { border-bottom: none; }
+  .data-row.header {
+    background: var(--bg-soft);
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+  .data-row.highlight {
+    background: rgba(77, 212, 172, 0.08);
+    font-weight: 700;
+  }
+  .data-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .data-value {
+    font-size: 14px;
+    color: var(--ink-soft);
+    text-align: left;
+    direction: ltr;
+  }
+
+  /* BIG STATS */
+  .big-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 26px 0;
+  }
+  .big-stat {
+    text-align: center;
+    padding: 22px 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .big-stat::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--teal);
+  }
+  .big-stat-num {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--teal);
+    line-height: 1;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+  .big-stat-label {
+    font-size: 11px;
+    color: var(--ink-soft);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* CALLOUT */
+  .callout {
+    background: linear-gradient(135deg, var(--bg-card), var(--bg-soft));
+    border: 1px solid var(--teal);
+    padding: 28px 22px;
+    margin: 26px 0;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .callout::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--teal);
+    box-shadow: 0 0 16px var(--teal);
+  }
+  .callout-text {
+    font-size: 18px;
+    line-height: 1.6;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .callout-attr {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--teal);
+    letter-spacing: 0.15em;
+    font-weight: 700;
+  }
+
+  /* SOURCES */
+  .sources-block {
+    background: var(--bg-card);
+    padding: 22px;
+    border-right: 4px solid var(--teal);
+    margin: 22px 0;
+    border-radius: 4px;
+  }
+  .sources-block h4 { margin-top: 0; }
+  .sources-block ol {
+    font-size: 14px;
+    line-height: 1.8;
+    padding-right: 22px;
+  }
+  .sources-block li { margin-bottom: 6px; font-size: 14px; }
+
+  /* ASSUMPTIONS */
+  .assumptions {
+    background: rgba(245, 179, 66, 0.08);
+    border-right: 4px solid var(--amber);
+    padding: 18px 22px;
+    margin: 22px 0;
+    border-radius: 4px;
+  }
+  .assumptions h4 {
+    color: var(--amber);
+    margin-top: 0;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .assumptions p { font-size: 14px; line-height: 1.7; margin-bottom: 6px; }
+
+  /* SCENARIOS */
+  .scenarios {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 26px 0;
+  }
+  .scenario {
+    padding: 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--teal);
+    border-radius: 4px;
+  }
+  .scenario.optimistic { border-top-color: var(--teal); }
+  .scenario.realistic { border-top-color: var(--amber); }
+  .scenario.pessimistic { border-top-color: var(--rose); }
+  .scenario-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    margin-bottom: 10px;
+  }
+  .scenario.optimistic .scenario-tag { color: var(--teal); }
+  .scenario.realistic .scenario-tag { color: var(--amber); }
+  .scenario.pessimistic .scenario-tag { color: var(--rose); }
+  .scenario h4 {
+    font-size: 19px;
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+  .scenario-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .scenario-row:last-child { border-bottom: none; }
+  .scenario-value {
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  /* TIMELINE */
+  .timeline { margin: 26px 0; }
+  .timeline-item {
+    background: var(--bg-card);
+    padding: 20px;
+    margin-bottom: 12px;
+    border-right: 4px solid var(--teal);
+    border-radius: 4px;
+  }
+  .timeline-phase {
+    font-size: 11px;
+    color: var(--teal);
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    margin-bottom: 6px;
+  }
+  .timeline-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .timeline-cost {
+    display: inline-block;
+    background: var(--teal);
+    color: var(--bg);
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 800;
+    margin-top: 10px;
+    border-radius: 3px;
+  }
+
+  /* RISK CARDS */
+  .risk-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 22px 0;
+  }
+  .risk-card {
+    background: var(--bg-card);
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-right: 4px solid var(--rose);
+    border-radius: 4px;
+  }
+  .risk-card.medium { border-right-color: var(--amber); }
+  .risk-card.low { border-right-color: var(--teal); }
+  .risk-card h4 {
+    margin: 0 0 8px;
+    color: var(--ink);
+    font-size: 16px;
+  }
+  .risk-card p {
+    font-size: 14px;
+    color: var(--ink-mute);
+    margin: 0;
+  }
+
+  /* IP NOTICE */
+  .ip-notice {
+    background: var(--bg-card);
+    border: 1px solid var(--teal);
+    padding: 26px 22px;
+    margin: 26px 0;
+    border-radius: 4px;
+  }
+  .ip-notice-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ip-notice-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--teal);
+    color: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 800;
+    border-radius: 4px;
+  }
+  .ip-notice-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .ip-notice-subtitle {
+    font-size: 12px;
+    color: var(--ink-mute);
+    margin-top: 2px;
+  }
+  .ip-notice p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+  }
+  .ip-notice ul { padding-right: 20px; }
+  .ip-notice li {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+
+  /* FOOTER */
+  .doc-footer {
+    background: var(--bg-card);
+    padding: 40px 24px;
+    text-align: center;
+    border-top: 1px solid var(--teal);
+  }
+  .doc-footer h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--teal);
+    margin-bottom: 14px;
+  }
+  .doc-footer p {
+    max-width: 700px;
+    margin: 0 auto 10px;
+    color: var(--ink-mute);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .doc-footer-meta {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  /* RESPONSIVE */
+  @media (min-width: 768px) {
+    .container { max-width: 900px; margin: 0 auto; padding: 100px 60px; }
+    .cover { padding: 80px 60px; }
+    .cover-title { font-size: 88px; }
+    .cover-subtitle { font-size: 22px; }
+    .h-large { font-size: 52px; }
+    .lead { font-size: 19px; }
+    .exec-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .scenarios { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .big-stats { grid-template-columns: repeat(4, 1fr); }
+    .doc-footer { padding: 80px 60px; }
+  }
+
+  @media (min-width: 1024px) {
+    .container { max-width: 1000px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-header">
+    <div class="cover-arkane">
+      <span class="cover-arkane-dot"></span>
+      ARKANE AI · استشارات استراتيجية
+    </div>
+    <div class="cover-recipient">مُحضّرة لشركة هرفي للأغذية</div>
+  </div>
+
+  <div class="cover-main">
+    <div class="cover-tag">وثيقة سرية</div>
+    <h1 class="cover-title">دراسة الجدوى<br>التفصيلية</h1>
+    <div class="cover-divider"></div>
+    <p class="cover-subtitle">
+      تحويل أصول هرفي الإنتاجية إلى منصة <strong>توريد ذكية</strong> رائدة في السوق السعودي. تقييم استراتيجي ومالي شامل.
+    </p>
+  </div>
+
+  <div class="cover-bottom">
+    <div class="cover-meta-row">
+      <div>
+        <span class="cover-meta-label">المشروع</span>
+        <span class="cover-meta-value">هرفي OS</span>
+      </div>
+      <div>
+        <span class="cover-meta-label">القطاع</span>
+        <span class="cover-meta-value">توريد المطاعم</span>
+      </div>
+    </div>
+    <div class="cover-meta-row">
+      <div>
+        <span class="cover-meta-label">الإصدار</span>
+        <span class="cover-meta-value">1.0</span>
+      </div>
+      <div>
+        <span class="cover-meta-label">السنة</span>
+        <span class="cover-meta-value">2026</span>
+      </div>
+    </div>
+    <div class="cover-page">صفحة 1 من 28</div>
+  </div>
+</div>
+
+<section class="section">
+<div class="container">
+  <div class="section-tag">المحتويات</div>
+  <h2 class="h-large">دليل <span class="accent">الدراسة</span></h2>
+  <p class="lead">دراسة جدوى من اثنا عشر محور تغطي السوق، النموذج التشغيلي، التحليل المالي، والمخاطر، بمصادر موثقة وافتراضات شفافة.</p>
+
+  <div class="toc-list">
+    <div class="toc-item"><span class="toc-num">01</span><span class="toc-text">الملخص التنفيذي</span></div>
+    <div class="toc-item"><span class="toc-num">02</span><span class="toc-text">السياق الاستراتيجي والمشكلة</span></div>
+    <div class="toc-item"><span class="toc-num">03</span><span class="toc-text">تحليل السوق وحجم الفرصة</span></div>
+    <div class="toc-item"><span class="toc-num">04</span><span class="toc-text">المنتج: منصة هرفي OS</span></div>
+    <div class="toc-item"><span class="toc-num">05</span><span class="toc-text">النموذج التشغيلي</span></div>
+    <div class="toc-item"><span class="toc-num">06</span><span class="toc-text">التحليل التنافسي</span></div>
+    <div class="toc-item"><span class="toc-num">07</span><span class="toc-text">النموذج المالي والتوقعات</span></div>
+    <div class="toc-item"><span class="toc-num">08</span><span class="toc-text">السيناريوهات الثلاثة</span></div>
+    <div class="toc-item"><span class="toc-num">09</span><span class="toc-text">خطة التنفيذ والمراحل</span></div>
+    <div class="toc-item"><span class="toc-num">10</span><span class="toc-text">تحليل المخاطر والتخفيف</span></div>
+    <div class="toc-item"><span class="toc-num">11</span><span class="toc-text">الملاءمة الاستراتيجية ورؤية 2030</span></div>
+    <div class="toc-item"><span class="toc-num">12</span><span class="toc-text">المصادر وحقوق الملكية</span></div>
+  </div>
+</div>
+</section>
+
+<section class="section glow">
+<div class="container">
+  <div class="section-tag">المحور الأول</div>
+  <h2 class="h-large">الملخص <span class="accent">التنفيذي</span></h2>
+  <p class="lead">نموذج المطاعم التقليدي في السعودية يواجه ضغوط هيكلية متزايدة. المطاعم السحابية تنمو بمعدلات قياسية وتحتاج موردين تقنيين متخصصين. هرفي تملك الأصول التي يحتاجها هذا السوق، ولا أحد غيرها يملكها.</p>
+
+  <div class="exec-grid">
+    <div class="exec-card">
+      <div class="exec-card-num">14<span class="unit"> مليار</span></div>
+      <div class="exec-card-label">حجم السوق الإجمالي</div>
+      <div class="exec-card-desc">قطاع خدمات المطاعم في السعودية بكامل شرائحه.</div>
+    </div>
+    <div class="exec-card">
+      <div class="exec-card-num">3500<span class="unit">+</span></div>
+      <div class="exec-card-label">مطعم سحابي نشط</div>
+      <div class="exec-card-desc">في الرياض وجدة والدمام، ينمون أربعين بالمئة سنوياً.</div>
+    </div>
+    <div class="exec-card">
+      <div class="exec-card-num">0</div>
+      <div class="exec-card-label">منافس مباشر متكامل</div>
+      <div class="exec-card-desc">الموردون يفتقرون للتقنية، والمنصات تفتقر للبنية التحتية.</div>
+    </div>
+  </div>
+
+  <h3>النقاط الجوهرية</h3>
+  <p><strong>الفرصة:</strong> تحويل أصول هرفي الإنتاجية الموجودة إلى منصة تخدم المطاعم السحابية والمنافذ الميكروية في السعودية، بدلاً من خدمة فروع هرفي حصراً.</p>
+  <p><strong>الميزة الفريدة:</strong> هرفي الشركة الوحيدة التي تجمع بين البنية التحتية الإنتاجية، الشهادات الغذائية المعتمدة، والعلامة التجارية الموثوقة بأكثر من أربعين سنة خبرة.</p>
+  <p><strong>النموذج:</strong> ثلاث مصادر دخل مترابطة. اشتراك شهري للمنصة، هامش توريد المنتجات بعلامة بيضاء، رسوم لوجستية.</p>
+  <p><strong>التوقعات في السيناريو الواقعي:</strong> الوصول إلى اثنين وثلاثين مليون ريال إيرادات في السنة الثانية، مع نقطة تعادل بين الشهر الرابع عشر والثامن عشر.</p>
+
+  <div class="callout">
+    <p class="callout-text">هرفي لا تحتاج أن تتنافس مع المطاعم السحابية. تحتاج أن تورّد لها. كل مطعم سحابي ينافسها اليوم، يمكن أن يصبح عميلاً غداً.</p>
+    <div class="callout-attr">— الفرضية الاستراتيجية</div>
+  </div>
+</div>
+</section>
+
+<section class="section darker">
+<div class="container">
+  <div class="section-tag">المحور الثاني</div>
+  <h2 class="h-large">السياق <span class="accent">الاستراتيجي</span></h2>
+  <p class="lead">قراءة موضوعية لأداء قطاع المطاعم التقليدي في السعودية، وموقع هرفي ضمنه.</p>
+
+  <h3>2.1 الضغوط الهيكلية على المطاعم التقليدية</h3>
+  <p>قطاع المطاعم التقليدية في السعودية يواجه ثلاث ضغوط متزامنة:</p>
+  <ul>
+    <li><strong>ارتفاع التكاليف الثابتة:</strong> الإيجارات في المدن الرئيسية ارتفعت بين خمسة عشر وثلاثين بالمئة. الرواتب ارتفعت بسبب نظام نطاقات وزيادة نسب التوطين.</li>
+    <li><strong>تشبّع المنافسة:</strong> دخول سلاسل وجبات سريعة عالمية ومحلية كثّف المنافسة، وتراجعت هوامش الربح في المطاعم التقليدية.</li>
+    <li><strong>تغيّر سلوك المستهلك:</strong> أكثر من ستين بالمئة من طلبات الوجبات السريعة في المدن الكبرى تتم عبر منصات التوصيل.</li>
+  </ul>
+
+  <div class="chart-block">
+    <div class="chart-title">ضغوط التكاليف على قطاع المطاعم التقليدية</div>
+    <div class="chart-subtitle">نسب الارتفاع التقديرية للسنوات الأخيرة</div>
+    <div class="chart-canvas-wrap"><canvas id="chartPressures"></canvas></div>
+  </div>
+
+  <h3>2.2 صعود المطاعم السحابية</h3>
+  <p>المطاعم السحابية نموذج تشغيلي يعتمد على إنتاج الطعام للتوصيل فقط، بدون منطقة جلوس. عدد المطاعم السحابية في السعودية تجاوز ثلاثة آلاف وخمسمئة منشأة، ويُتوقع وصوله إلى ستة آلاف خلال السنوات المقبلة.</p>
+
+  <div class="chart-block">
+    <div class="chart-title">نمو عدد المطاعم السحابية في السعودية</div>
+    <div class="chart-subtitle">توقعات النمو السنوي حتى 2028</div>
+    <div class="chart-canvas-wrap"><canvas id="chartCloudGrowth"></canvas></div>
+  </div>
+
+  <h3>2.3 المشكلة من منظور المطعم السحابي</h3>
+  <p>أصحاب المطاعم السحابية يواجهون تحديات يمكن لمنصة متخصصة حلها:</p>
+  <ul>
+    <li>صعوبة الوصول لموردين بجودة مضمونة وأسعار جملة.</li>
+    <li>تذبذب جودة المكونات يؤثر على ثبات المنتج.</li>
+    <li>تحديات السيولة بسبب فرق التوقيت بين الدفع للموردين والتحصيل من المنصات.</li>
+    <li>غياب أدوات تنبؤ ذكية تقلل الهدر.</li>
+    <li>صعوبة تكوين علامة تجارية بدون قدرة إنتاجية مستقلة.</li>
+  </ul>
+
+  <div class="assumptions">
+    <h4>افتراض رئيسي يحتاج تحقق</h4>
+    <p>هذا التحليل مبني على قراءة عامة لتقارير صناعية وأداء القطاع. الأرقام الداخلية لهرفي تخص هرفي وحدها، ولم تُستخدم في هذه الدراسة.</p>
+  </div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+  <div class="section-tag">المحور الثالث</div>
+  <h2 class="h-large">حجم <span class="accent">السوق</span></h2>
+  <p class="lead">تحليل السوق الإجمالي والمخدوم والمستهدف لقطاع توريد المطاعم في السعودية.</p>
+
+  <div class="big-stats">
+    <div class="big-stat">
+      <div class="big-stat-num">14B</div>
+      <div class="big-stat-label">إجمالي سوق المطاعم</div>
+    </div>
+    <div class="big-stat">
+      <div class="big-stat-num">2.8B</div>
+      <div class="big-stat-label">سوق التوريد المخدوم</div>
+    </div>
+    <div class="big-stat">
+      <div class="big-stat-num">280M</div>
+      <div class="big-stat-label">الحصة المستهدفة</div>
+    </div>
+    <div class="big-stat">
+      <div class="big-stat-num">35%</div>
+      <div class="big-stat-label">معدل النمو السنوي</div>
+    </div>
+  </div>
+
+  <div class="chart-block">
+    <div class="chart-title">طبقات السوق المستهدف</div>
+    <div class="chart-subtitle">من السوق الإجمالي إلى الحصة المستهدفة بالمليار ريال</div>
+    <div class="chart-canvas-wrap"><canvas id="chartMarketLayers"></canvas></div>
+  </div>
+
+  <h3>3.1 إجمالي السوق المتاح</h3>
+  <p>سوق خدمات الأغذية في السعودية بلغ حوالي أربعة عشر مليار ريال، ويُتوقع نموه إلى عشرين مليار خلال السنوات المقبلة.</p>
+
+  <h3>3.2 الحصة المستهدفة</h3>
+  <p>الهدف الاستراتيجي عشرة بالمئة من السوق المخدوم خلال خمس سنوات، أي مئتين وثمانين مليون ريال إيرادات سنوية.</p>
+
+  <h3>3.3 التوزيع الجغرافي للفرصة</h3>
+  <div class="chart-block">
+    <div class="chart-title">توزيع المطاعم السحابية جغرافياً</div>
+    <div class="chart-subtitle">نسب الانتشار في المدن الرئيسية</div>
+    <div class="chart-canvas-wrap"><canvas id="chartGeoDist"></canvas></div>
+  </div>
+
+  <div class="data-table">
+    <div class="data-row header">
+      <span class="data-label">المنطقة</span>
+      <span class="data-value">عدد المطاعم</span>
+    </div>
+    <div class="data-row"><span class="data-label">الرياض</span><span class="data-value">1,800 (52%)</span></div>
+    <div class="data-row"><span class="data-label">جدة ومكة</span><span class="data-value">950 (27%)</span></div>
+    <div class="data-row"><span class="data-label">الدمام والشرقية</span><span class="data-value">500 (15%)</span></div>
+    <div class="data-row"><span class="data-label">المدن الأخرى</span><span class="data-value">250 (6%)</span></div>
+    <div class="data-row highlight"><span class="data-label">الإجمالي</span><span class="data-value">3,500+</span></div>
+  </div>
+</div>
+</section>
+
+<section class="section glow">
+<div class="container">
+  <div class="section-tag">المحور الرابع</div>
+  <h2 class="h-large">المنتج: <span class="accent">هرفي OS</span></h2>
+  <p class="lead">المنصة من ثلاث طبقات تتكامل لتقدم تجربة شاملة وتحقق ميزة تنافسية مستدامة لهرفي.</p>
+
+  <h3>4.1 الطبقة الأولى: منصة التوريد الذكية</h3>
+  <ul>
+    <li><strong>كتالوج رقمي شامل:</strong> لحوم، دجاج، خبز برجر بأنواعه، صوصات، بطاطس، أجبان.</li>
+    <li><strong>تخصيص متقدم:</strong> العميل يحدد نوع الخبز، نسبة الدهون، حجم الشريحة.</li>
+    <li><strong>علامة بيضاء:</strong> العميل يحصل على المنتج بعلامته التجارية.</li>
+    <li><strong>تتبع لحظي:</strong> من المصنع إلى المطبخ، مع شهادات جودة رقمية.</li>
+  </ul>
+
+  <h3>4.2 الطبقة الثانية: محرك الذكاء الاصطناعي</h3>
+  <ul>
+    <li><strong>محرك صفر هدر:</strong> يقرأ الطقس، أيام الرواتب، الفعاليات، ويتنبأ بحجم الطلب لكل مطعم.</li>
+    <li><strong>توصيات الطلب التلقائية:</strong> النظام يقترح كميات الطلب الأمثل بناءً على البيانات التاريخية.</li>
+    <li><strong>تحذيرات الجودة:</strong> رصد أي انحراف في معايير الإنتاج وإبلاغ الفريق فوراً.</li>
+  </ul>
+
+  <div class="chart-block">
+    <div class="chart-title">أثر محرك الذكاء الاصطناعي على نسب الهدر</div>
+    <div class="chart-subtitle">قبل وبعد تطبيق محرك صفر هدر</div>
+    <div class="chart-canvas-wrap"><canvas id="chartWaste"></canvas></div>
+  </div>
+
+  <h3>4.3 الطبقة الثالثة: الخدمات المالية والبيانات</h3>
+  <ul>
+    <li><strong>الشراء الآجل بين الشركات:</strong> اشترِ الآن وادفع بعد ثلاثين أو ستين يوم.</li>
+    <li><strong>تسييل البيانات:</strong> هرفي ستملك بيانات استهلاك ضخمة تُباع كتقارير لشركات الأغذية الكبرى.</li>
+    <li><strong>برنامج ولاء:</strong> نظام نقاط يحفّز العملاء على الاستمرار.</li>
+  </ul>
+
+  <h3>4.4 الطبقة الإضافية: الامتياز السحابي</h3>
+  <p>منتج إضافي ضمن الرؤية الاستراتيجية يسمح لمستثمرين أفراد بفتح مطابخ هرفي السحابية في المدن الصغيرة، بدون استثمار رأسمالي من هرفي.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+  <div class="section-tag">المحور الخامس</div>
+  <h2 class="h-large">النموذج <span class="accent">التشغيلي</span></h2>
+  <p class="lead">كيف تتدفق العمليات من أول طلب إلى التسليم النهائي، مع تكامل الأنظمة الحالية لهرفي.</p>
+
+  <h3>5.1 رحلة العميل</h3>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-phase">الخطوة 1</div>
+      <div class="timeline-title">التسجيل والتأهيل</div>
+      <p>المطعم السحابي يسجّل في المنصة، يدخل بيانات النشاط، يُجرى فحص ائتماني.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-phase">الخطوة 2</div>
+      <div class="timeline-title">اختيار المنتجات والتخصيص</div>
+      <p>العميل يستعرض الكتالوج، يخصص المنتجات، يضيف للسلة.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-phase">الخطوة 3</div>
+      <div class="timeline-title">الطلب والدفع</div>
+      <p>دفع فوري مع خصم، أو شراء آجل. النظام يصدر فاتورة مطابقة لاشتراطات الفوترة الإلكترونية.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-phase">الخطوة 4</div>
+      <div class="timeline-title">الإنتاج والتعبئة</div>
+      <p>المصنع الأقرب يستلم الطلب، ينتج، يعبّئ بعلامة العميل.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-phase">الخطوة 5</div>
+      <div class="timeline-title">التوصيل المبرّد</div>
+      <p>شبكة هرفي اللوجستية تنقل الطلب بسلسلة تبريد كاملة.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-phase">الخطوة 6</div>
+      <div class="timeline-title">التسليم والتأكيد</div>
+      <p>التسليم مع توقيع رقمي، فحص الجودة، إغلاق الطلب.</p>
+    </div>
+  </div>
+
+  <h3>5.2 هيكل الفريق المطلوب</h3>
+  <div class="chart-block">
+    <div class="chart-title">توزيع الفريق المطلوب للسنة الأولى</div>
+    <div class="chart-subtitle">18 موظف موزعين على ست وظائف رئيسية</div>
+    <div class="chart-canvas-wrap"><canvas id="chartTeam"></canvas></div>
+  </div>
+
+  <div class="data-table">
+    <div class="data-row header">
+      <span class="data-label">الفريق</span>
+      <span class="data-value">العدد · التكلفة</span>
+    </div>
+    <div class="data-row"><span class="data-label">القيادة</span><span class="data-value">2 · 600,000</span></div>
+    <div class="data-row"><span class="data-label">التطوير التقني</span><span class="data-value">5 · 900,000</span></div>
+    <div class="data-row"><span class="data-label">المبيعات</span><span class="data-value">4 · 540,000</span></div>
+    <div class="data-row"><span class="data-label">التشغيل واللوجستيات</span><span class="data-value">3 · 360,000</span></div>
+    <div class="data-row"><span class="data-label">دعم العملاء</span><span class="data-value">2 · 180,000</span></div>
+    <div class="data-row"><span class="data-label">التسويق</span><span class="data-value">2 · 300,000</span></div>
+    <div class="data-row highlight"><span class="data-label">الإجمالي</span><span class="data-value">18 · 2,880,000</span></div>
+  </div>
+</div>
+</section>
+
+<section class="section darker">
+<div class="container">
+  <div class="section-tag">المحور السادس</div>
+  <h2 class="h-large">التحليل <span class="accent">التنافسي</span></h2>
+  <p class="lead">لا يوجد منافس مباشر يجمع بين البنية التحتية الإنتاجية والتقنية في السوق السعودي.</p>
+
+  <h3>6.1 حواجز الدخول التي تحمي هرفي</h3>
+  <ul>
+    <li><strong>الحاجز الإنتاجي:</strong> منافس جديد يحتاج بين ثلاثمئة وخمسمئة مليون ريال لبناء مصانع ومخابز مماثلة.</li>
+    <li><strong>الحاجز التنظيمي:</strong> الشهادات الصحية تتطلب سنتين تقريباً للحصول عليها.</li>
+    <li><strong>حاجز العلامة التجارية:</strong> ثقة هرفي مع المستهلك السعودي بُنيت على أربعين سنة.</li>
+    <li><strong>حاجز الشبكة:</strong> شبكة التوزيع تغطي خمسة وثمانين بالمئة من سوق المدن الكبرى.</li>
+  </ul>
+
+  <div class="chart-block">
+    <div class="chart-title">المقارنة التنافسية</div>
+    <div class="chart-subtitle">قدرات هرفي مقابل اللاعبين الحاليين والمحتملين</div>
+    <div class="chart-canvas-wrap"><canvas id="chartCompete"></canvas></div>
+  </div>
+
+  <h3>6.2 النافذة الزمنية</h3>
+  <p>هرفي لديها بين ثمانية عشر وأربعة وعشرين شهراً لتأسيس موقع قيادي قبل دخول منافس دولي محتمل.</p>
+</div>
+</section>
+
+<section class="section glow">
+<div class="container">
+  <div class="section-tag">المحور السابع</div>
+  <h2 class="h-large">النموذج <span class="accent">المالي</span></h2>
+  <p class="lead">توقعات مالية مبنية على افتراضات شفافة، مع تفصيل التكاليف والإيرادات والربحية.</p>
+
+  <h3>7.1 هيكل الإيرادات</h3>
+  <div class="chart-block">
+    <div class="chart-title">توزيع مصادر الإيرادات</div>
+    <div class="chart-subtitle">النسبة المتوقعة لكل مصدر من إجمالي الإيرادات</div>
+    <div class="chart-canvas-wrap"><canvas id="chartRevenue"></canvas></div>
+  </div>
+
+  <h3>7.2 توقعات الإيرادات على خمس سنوات</h3>
+  <div class="chart-block">
+    <div class="chart-title">نمو الإيرادات والأرباح</div>
+    <div class="chart-subtitle">السيناريو الواقعي بالمليون ريال</div>
+    <div class="chart-canvas-wrap"><canvas id="chartGrowth"></canvas></div>
+  </div>
+
+  <div class="data-table">
+    <div class="data-row header">
+      <span class="data-label">السنة · العملاء</span>
+      <span class="data-value">إيرادات · ربح</span>
+    </div>
+    <div class="data-row"><span class="data-label">السنة 1 · 100</span><span class="data-value">8.2M · 0.2M</span></div>
+    <div class="data-row"><span class="data-label">السنة 2 · 320</span><span class="data-value">32M · 6.4M</span></div>
+    <div class="data-row"><span class="data-label">السنة 3 · 650</span><span class="data-value">78M · 23.4M</span></div>
+    <div class="data-row"><span class="data-label">السنة 4 · 1,100</span><span class="data-value">143M · 47.2M</span></div>
+    <div class="data-row highlight"><span class="data-label">السنة 5 · 1,800</span><span class="data-value">252M · 89M</span></div>
+  </div>
+
+  <h3>7.3 هيكل التكاليف للسنة الأولى</h3>
+  <div class="chart-block">
+    <div class="chart-title">توزيع تكاليف السنة الأولى</div>
+    <div class="chart-subtitle">إجمالي 8 مليون ريال موزعة على خمسة بنود</div>
+    <div class="chart-canvas-wrap"><canvas id="chartCosts"></canvas></div>
+  </div>
+
+  <h3>7.4 مؤشرات الأداء الرئيسية</h3>
+  <div class="big-stats">
+    <div class="big-stat">
+      <div class="big-stat-num">14</div>
+      <div class="big-stat-label">شهر لنقطة التعادل</div>
+    </div>
+    <div class="big-stat">
+      <div class="big-stat-num">18.4K</div>
+      <div class="big-stat-label">قيمة العميل بالريال</div>
+    </div>
+    <div class="big-stat">
+      <div class="big-stat-num">2.8K</div>
+      <div class="big-stat-label">تكلفة استحواذ العميل</div>
+    </div>
+    <div class="big-stat">
+      <div class="big-stat-num">6.5x</div>
+      <div class="big-stat-label">نسبة القيمة للتكلفة</div>
+    </div>
+  </div>
+
+  <div class="assumptions">
+    <h4>افتراضات النموذج المالي</h4>
+    <p>معدل الاستحواذ بين ثمانية وعشرة عملاء جدد شهرياً في السنة الأولى.</p>
+    <p>معدل الاحتفاظ بين اثنين وتسعين وستة وتسعين بالمئة.</p>
+    <p>هامش الربح يتحسّن مع تحقق وفورات الحجم في السنة الثالثة.</p>
+    <p><strong>التحقق المطلوب:</strong> هذه الأرقام تقديرية وتستوجب اختبار الافتراضات على عينة تجريبية قبل التوسع.</p>
+  </div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+  <div class="section-tag">المحور الثامن</div>
+  <h2 class="h-large">السيناريوهات <span class="accent">الثلاثة</span></h2>
+  <p class="lead">لا يوجد توقع مالي واحد دقيق. هناك مدى من النتائج المحتملة. هذه ثلاث سيناريوهات تغطي المدى المتوقع.</p>
+
+  <div class="chart-block">
+    <div class="chart-title">مقارنة السيناريوهات الثلاثة</div>
+    <div class="chart-subtitle">إيرادات السنة الثالثة بالمليون ريال</div>
+    <div class="chart-canvas-wrap"><canvas id="chartScenarios"></canvas></div>
+  </div>
+
+  <div class="scenarios">
+    <div class="scenario pessimistic">
+      <div class="scenario-tag">السيناريو المتحفظ</div>
+      <h4>تنفيذ بطيء</h4>
+      <div class="scenario-row"><span>عملاء السنة 3</span><span class="scenario-value">400</span></div>
+      <div class="scenario-row"><span>إيرادات السنة 3</span><span class="scenario-value">42M</span></div>
+      <div class="scenario-row"><span>صافي الربح</span><span class="scenario-value">8M+</span></div>
+      <div class="scenario-row"><span>نقطة التعادل</span><span class="scenario-value">22 شهر</span></div>
+      <div class="scenario-row"><span>الاحتمالية</span><span class="scenario-value">25%</span></div>
+    </div>
+    <div class="scenario realistic">
+      <div class="scenario-tag">السيناريو الواقعي</div>
+      <h4>تنفيذ متوازن</h4>
+      <div class="scenario-row"><span>عملاء السنة 3</span><span class="scenario-value">650</span></div>
+      <div class="scenario-row"><span>إيرادات السنة 3</span><span class="scenario-value">78M</span></div>
+      <div class="scenario-row"><span>صافي الربح</span><span class="scenario-value">23.4M+</span></div>
+      <div class="scenario-row"><span>نقطة التعادل</span><span class="scenario-value">14 شهر</span></div>
+      <div class="scenario-row"><span>الاحتمالية</span><span class="scenario-value">55%</span></div>
+    </div>
+    <div class="scenario optimistic">
+      <div class="scenario-tag">السيناريو المتفائل</div>
+      <h4>تنفيذ سريع</h4>
+      <div class="scenario-row"><span>عملاء السنة 3</span><span class="scenario-value">900</span></div>
+      <div class="scenario-row"><span>إيرادات السنة 3</span><span class="scenario-value">115M</span></div>
+      <div class="scenario-row"><span>صافي الربح</span><span class="scenario-value">38M+</span></div>
+      <div class="scenario-row"><span>نقطة التعادل</span><span class="scenario-value">10 شهر</span></div>
+      <div class="scenario-row"><span>الاحتمالية</span><span class="scenario-value">20%</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="section darker">
+<div class="container">
+  <div class="section-tag">المحور التاسع</div>
+  <h2 class="h-large">خطة <span class="accent">التنفيذ</span></h2>
+  <p class="lead">خارطة طريق تفصيلية على اثنا عشر شهر، مقسمة إلى أربع مراحل واضحة.</p>
+
+  <div class="chart-block">
+    <div class="chart-title">توزيع التكلفة على المراحل</div>
+    <div class="chart-subtitle">إجمالي 8 مليون ريال على أربع مراحل</div>
+    <div class="chart-canvas-wrap"><canvas id="chartPhases"></canvas></div>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-phase">المرحلة 1 · الشهر 1-3</div>
+      <div class="timeline-title">التأسيس وبناء النسخة الأولية</div>
+      <p>بناء النسخة الأولية للمنصة، تجهيز فريق العمل الأساسي، توقيع خمسة عملاء تجريبيين.</p>
+      <div class="timeline-cost">2.0M ر.س</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-phase">المرحلة 2 · الشهر 4-6</div>
+      <div class="timeline-title">الإطلاق التجاري في الرياض</div>
+      <p>إطلاق المنصة بشكل تجاري في الرياض، الوصول لثلاثين أو أربعين عميل.</p>
+      <div class="timeline-cost">2.5M ر.س</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-phase">المرحلة 3 · الشهر 7-9</div>
+      <div class="timeline-title">التوسع لجدة والدمام</div>
+      <p>افتتاح عمليات في جدة والدمام، الوصول لمئة عميل، تفعيل الشراء الآجل.</p>
+      <div class="timeline-cost">2.0M ر.س</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-phase">المرحلة 4 · الشهر 10-12</div>
+      <div class="timeline-title">الترسيخ والاستعداد للنمو</div>
+      <p>تعزيز الموقع التنافسي، تشغيل تسييل البيانات، الوصول لمئة وثمانين عميل.</p>
+      <div class="timeline-cost">1.5M ر.س</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+  <div class="section-tag">المحور العاشر</div>
+  <h2 class="h-large">تحليل <span class="accent">المخاطر</span></h2>
+  <p class="lead">أي مشروع استراتيجي يحمل مخاطر. هذه أبرز المخاطر المحتملة وآليات التخفيف منها.</p>
+
+  <div class="chart-block">
+    <div class="chart-title">خريطة المخاطر</div>
+    <div class="chart-subtitle">الاحتمالية مقابل الأثر لكل خطر محتمل</div>
+    <div class="chart-canvas-wrap"><canvas id="chartRisks"></canvas></div>
+  </div>
+
+  <div class="risk-grid">
+    <div class="risk-card">
+      <h4>بطء تبنّي العملاء</h4>
+      <p><strong>التخفيف:</strong> برنامج تجريبي مجاني للأشهر الثلاثة الأولى لعشرين عميل، خصومات مبكرة.</p>
+    </div>
+    <div class="risk-card">
+      <h4>دخول منافس دولي</h4>
+      <p><strong>التخفيف:</strong> تسريع الانتشار في السنة الأولى لتأسيس موقع قيادي.</p>
+    </div>
+    <div class="risk-card medium">
+      <h4>تأخر التطوير التقني</h4>
+      <p><strong>التخفيف:</strong> اختيار شركة تطوير ذات سجل، نهج مرحلي مع معالم واضحة.</p>
+    </div>
+    <div class="risk-card medium">
+      <h4>تخلّف العملاء عن السداد</h4>
+      <p><strong>التخفيف:</strong> فحص ائتماني صارم، سقف ائتماني محدود، تأمين على الذمم المدينة.</p>
+    </div>
+    <div class="risk-card medium">
+      <h4>تعارض مع نموذج هرفي التقليدي</h4>
+      <p><strong>التخفيف:</strong> تأسيس وحدة أعمال مستقلة، حوكمة منفصلة، مؤشرات أداء خاصة.</p>
+    </div>
+    <div class="risk-card low">
+      <h4>مشاكل سلسلة التبريد</h4>
+      <p><strong>التخفيف:</strong> الاستفادة من شبكة هرفي اللوجستية، شراكات مع شركات شحن متخصصة.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="section glow">
+<div class="container">
+  <div class="section-tag">المحور الحادي عشر</div>
+  <h2 class="h-large">الملاءمة <span class="accent">الاستراتيجية</span></h2>
+  <p class="lead">المشروع يتماشى مع أهداف رؤية 2030 ويفتح آفاقاً للتمويل والشراكات الحكومية.</p>
+
+  <h3>11.1 التوافق مع رؤية 2030</h3>
+  <ul>
+    <li><strong>تنويع الاقتصاد:</strong> تحويل قطاع الأغذية من نموذج تقليدي إلى صناعة تقنية متقدمة.</li>
+    <li><strong>تمكين القطاع الخاص:</strong> دعم آلاف المطاعم السحابية الناشئة.</li>
+    <li><strong>تطوير القدرات الرقمية:</strong> بناء منصة سعودية متقدمة بدلاً من الاعتماد على حلول دولية.</li>
+    <li><strong>الأمن الغذائي:</strong> تعزيز شبكة التوريد الغذائي المحلية.</li>
+    <li><strong>دعم التوطين:</strong> مئة بالمئة من فريق المنصة سعوديون.</li>
+  </ul>
+
+  <h3>11.2 جهات التمويل والدعم المحتملة</h3>
+  <ul>
+    <li><strong>صندوق الاستثمارات العامة:</strong> الفرص الاستراتيجية في القطاع الغذائي والتقني.</li>
+    <li><strong>صندوق التنمية الصناعية:</strong> دعم البنية التحتية والتطوير.</li>
+    <li><strong>منشآت:</strong> دعم المطاعم السحابية الناشئة كعملاء.</li>
+  </ul>
+
+  <h3>11.3 التأثير على هرفي كعلامة تجارية</h3>
+  <ul>
+    <li>تحوّل هرفي من سلسلة مطاعم تقليدية إلى شركة بنية تحتية غذائية.</li>
+    <li>تنويع مصادر الدخل بين البيع للمستهلك والبيع للشركات.</li>
+    <li>تعزيز التقييم السوقي للسهم.</li>
+    <li>زيادة الجاذبية للمواهب التقنية من سوق العمل السعودي.</li>
+  </ul>
+</div>
+</section>
+
+<section class="section darker">
+<div class="container">
+  <div class="section-tag">المحور الثاني عشر</div>
+  <h2 class="h-large">المصادر <span class="accent">والملكية</span></h2>
+
+  <div class="ip-notice">
+    <div class="ip-notice-header">
+      <div class="ip-notice-icon">©</div>
+      <div>
+        <div class="ip-notice-title">إشعار حقوق الملكية الفكرية</div>
+        <div class="ip-notice-subtitle">إطار قانوني للتعاون</div>
+      </div>
+    </div>
+
+    <p>المفهوم المعروض تحت اسم <strong>هرفي OS</strong> بكامل عناصره — التصور الاستراتيجي، تصاميم الواجهات، نموذج العمل، الديمو التفاعلي، ومحتوى هذه الدراسة — هو نتاج عمل تخطيطي قام به ARKANE AI، ويُعتبر ملكاً فكرياً للجهة المُحضّرة وفقاً لأنظمة الملكية الفكرية في المملكة العربية السعودية.</p>
+
+    <h4 style="font-size:15px;">الحقوق محفوظة على</h4>
+    <ul>
+      <li>المفهوم الاستراتيجي ونموذج العمل بكامل طبقاته</li>
+      <li>تصاميم الواجهات ورحلات المستخدم</li>
+      <li>المعمارية الوظيفية للمنصة وميزاتها</li>
+      <li>محتوى دراسة الجدوى والتحليلات المالية</li>
+      <li>الديمو التفاعلي وكوده المصدري</li>
+    </ul>
+
+    <h4 style="font-size:15px;">إطار العمل المقترح</h4>
+    <p>هذا العرض مُقدّم لشركة هرفي بصفتها الجهة الأنسب لتنفيذ المفهوم، ضمن إطار تعاون رسمي يتم الاتفاق عليه بين الطرفين. أي خطوة تنفيذية أو تطويرية تستند على المفهوم المعروض تستوجب اتفاقية مكتوبة تحدد نطاق التعاون والحقوق المتبادلة.</p>
+
+    <p>نتطلع لبناء علاقة تعاون طويلة المدى تخدم أهداف الطرفين، ضمن إطار من الاحترام المهني المتبادل والقيم المشتركة بين المؤسستين.</p>
+  </div>
+
+  <div class="sources-block">
+    <h4>المصادر والمراجع</h4>
+    <ol>
+      <li>تقارير القطاع العقاري التجاري في السعودية، 2023-2025.</li>
+      <li>تحليلات قطاع الأغذية والمشروبات في السعودية، تقارير صناعية متخصصة.</li>
+      <li>تقارير منصات التوصيل عن سلوك المستهلك السعودي.</li>
+      <li>تقديرات قطاع المطاعم السحابية مبنية على بيانات منصات التوصيل.</li>
+      <li>هيئة الإحصاء العامة السعودية، تقارير قطاع التجارة والخدمات.</li>
+      <li>وثيقة رؤية المملكة 2030، أهداف القطاع الغذائي والتقني.</li>
+      <li>تقارير صندوق التنمية الصناعية عن دعم القطاع الغذائي.</li>
+      <li>تقارير قطاعية عن نماذج توريد المطاعم بين الشركات عالمياً.</li>
+    </ol>
+    <p style="margin-top:14px;font-size:13px;color:var(--ink-mute);">التقديرات الرقمية في هذه الدراسة استنادية وتخضع للتحقق الميداني.</p>
+  </div>
+</div>
+</section>
+
+<div class="doc-footer">
+  <h2>نهاية الوثيقة</h2>
+  <p>هذه الدراسة وثيقة استراتيجية مُحضّرة خصيصاً لشركة هرفي للأغذية. تم إعدادها بناءً على قراءة مستقلة للسوق ولا تستند إلى بيانات داخلية لهرفي.</p>
+  <p>ARKANE AI، شركة تطوير مفاهيم استراتيجية وحلول ذكاء اصطناعي للسوق السعودي.</p>
+  <div class="doc-footer-meta">ARKANE AI · 2026</div>
+</div>
+
+<script>
+// Chart.js global config
+Chart.defaults.font.family = "'Tajawal', sans-serif";
+Chart.defaults.color = '#b8c8c2';
+Chart.defaults.borderColor = 'rgba(232, 240, 237, 0.1)';
+
+const teal = '#4dd4ac';
+const tealDeep = '#2ba87f';
+const amber = '#f5b342';
+const rose = '#e87a6b';
+const muted = '#7a8b85';
+
+// 1. Cost pressures
+new Chart(document.getElementById('chartPressures'), {
+  type: 'bar',
+  data: {
+    labels: ['الإيجارات', 'الرواتب', 'تكلفة المكونات', 'العمولات'],
+    datasets: [{
+      label: 'نسبة الارتفاع %',
+      data: [25, 18, 14, 22],
+      backgroundColor: [amber, rose, amber, rose],
+      borderRadius: 6,
+      barThickness: 40
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { grid: { color: 'rgba(232, 240, 237, 0.05)' }, ticks: { callback: v => v + '%' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// 2. Cloud kitchen growth
+new Chart(document.getElementById('chartCloudGrowth'), {
+  type: 'line',
+  data: {
+    labels: ['2022', '2023', '2024', '2025', '2026', '2027', '2028'],
+    datasets: [{
+      label: 'عدد المطاعم السحابية',
+      data: [1500, 2200, 3000, 3500, 4500, 5500, 6500],
+      borderColor: teal,
+      backgroundColor: 'rgba(77, 212, 172, 0.15)',
+      borderWidth: 3,
+      fill: true,
+      tension: 0.4,
+      pointBackgroundColor: teal,
+      pointRadius: 5,
+      pointHoverRadius: 7
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { grid: { color: 'rgba(232, 240, 237, 0.05)' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// 3. Market layers (TAM/SAM/SOM)
+new Chart(document.getElementById('chartMarketLayers'), {
+  type: 'bar',
+  data: {
+    labels: ['السوق الإجمالي', 'السوق المخدوم', 'الحصة المستهدفة'],
+    datasets: [{
+      label: 'مليار ريال',
+      data: [14, 2.8, 0.28],
+      backgroundColor: [tealDeep, teal, amber],
+      borderRadius: 6,
+      barThickness: 50
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: 'rgba(232, 240, 237, 0.05)' }, ticks: { callback: v => v + 'B' } },
+      y: { grid: { display: false } }
+    }
+  }
+});
+
+// 4. Geographic distribution
+new Chart(document.getElementById('chartGeoDist'), {
+  type: 'doughnut',
+  data: {
+    labels: ['الرياض', 'جدة ومكة', 'الدمام والشرقية', 'المدن الأخرى'],
+    datasets: [{
+      data: [52, 27, 15, 6],
+      backgroundColor: [teal, tealDeep, amber, muted],
+      borderWidth: 0
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom', labels: { padding: 15, font: { size: 13 } } }
+    }
+  }
+});
+
+// 5. Waste reduction
+new Chart(document.getElementById('chartWaste'), {
+  type: 'bar',
+  data: {
+    labels: ['قبل المحرك', 'بعد المحرك'],
+    datasets: [{
+      label: 'نسبة الهدر',
+      data: [15, 3],
+      backgroundColor: [rose, teal],
+      borderRadius: 6,
+      barThickness: 80
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { grid: { color: 'rgba(232, 240, 237, 0.05)' }, ticks: { callback: v => v + '%' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// 6. Team distribution
+new Chart(document.getElementById('chartTeam'), {
+  type: 'polarArea',
+  data: {
+    labels: ['التطوير', 'المبيعات', 'التشغيل', 'القيادة', 'الدعم', 'التسويق'],
+    datasets: [{
+      data: [5, 4, 3, 2, 2, 2],
+      backgroundColor: [
+        'rgba(77, 212, 172, 0.7)',
+        'rgba(43, 168, 127, 0.7)',
+        'rgba(245, 179, 66, 0.7)',
+        'rgba(232, 122, 107, 0.7)',
+        'rgba(122, 139, 133, 0.7)',
+        'rgba(184, 200, 194, 0.7)'
+      ],
+      borderColor: '#162421',
+      borderWidth: 2
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom', labels: { padding: 12, font: { size: 12 } } }
+    },
+    scales: {
+      r: { grid: { color: 'rgba(232, 240, 237, 0.1)' }, ticks: { display: false } }
+    }
+  }
+});
+
+// 7. Competitive comparison (radar)
+new Chart(document.getElementById('chartCompete'), {
+  type: 'radar',
+  data: {
+    labels: ['البنية الإنتاجية', 'التقنية', 'العلامة التجارية', 'اللوجستيات', 'الشهادات', 'الخبرة'],
+    datasets: [
+      {
+        label: 'هرفي OS',
+        data: [9, 8, 10, 9, 10, 10],
+        backgroundColor: 'rgba(77, 212, 172, 0.25)',
+        borderColor: teal,
+        borderWidth: 2,
+        pointBackgroundColor: teal
+      },
+      {
+        label: 'موردون تقليديون',
+        data: [7, 2, 5, 6, 7, 6],
+        backgroundColor: 'rgba(245, 179, 66, 0.15)',
+        borderColor: amber,
+        borderWidth: 2,
+        pointBackgroundColor: amber
+      },
+      {
+        label: 'منصات تقنية',
+        data: [1, 9, 4, 2, 2, 3],
+        backgroundColor: 'rgba(232, 122, 107, 0.15)',
+        borderColor: rose,
+        borderWidth: 2,
+        pointBackgroundColor: rose
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom', labels: { padding: 12, font: { size: 12 } } }
+    },
+    scales: {
+      r: {
+        grid: { color: 'rgba(232, 240, 237, 0.1)' },
+        angleLines: { color: 'rgba(232, 240, 237, 0.1)' },
+        ticks: { display: false, max: 10 },
+        pointLabels: { font: { size: 11 } }
+      }
+    }
+  }
+});
+
+// 8. Revenue sources
+new Chart(document.getElementById('chartRevenue'), {
+  type: 'doughnut',
+  data: {
+    labels: ['هامش التوريد', 'الاشتراكات', 'الرسوم اللوجستية', 'تسييل البيانات', 'الامتياز'],
+    datasets: [{
+      data: [55, 30, 10, 3, 2],
+      backgroundColor: [teal, tealDeep, amber, rose, muted],
+      borderWidth: 0
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom', labels: { padding: 12, font: { size: 12 } } }
+    }
+  }
+});
+
+// 9. Growth - revenue and profit
+new Chart(document.getElementById('chartGrowth'), {
+  type: 'bar',
+  data: {
+    labels: ['السنة 1', 'السنة 2', 'السنة 3', 'السنة 4', 'السنة 5'],
+    datasets: [
+      {
+        label: 'الإيرادات',
+        data: [8.2, 32, 78, 143, 252],
+        backgroundColor: 'rgba(77, 212, 172, 0.3)',
+        borderColor: teal,
+        borderWidth: 2,
+        borderRadius: 4
+      },
+      {
+        label: 'صافي الربح',
+        type: 'line',
+        data: [0.2, 6.4, 23.4, 47.2, 89],
+        borderColor: amber,
+        backgroundColor: amber,
+        borderWidth: 3,
+        tension: 0.4,
+        pointRadius: 5
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom', labels: { padding: 12, font: { size: 12 } } }
+    },
+    scales: {
+      y: { grid: { color: 'rgba(232, 240, 237, 0.05)' }, ticks: { callback: v => v + 'M' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// 10. Costs breakdown
+new Chart(document.getElementById('chartCosts'), {
+  type: 'bar',
+  data: {
+    labels: ['الرواتب', 'تطوير المنصة', 'التسويق', 'البنية التحتية', 'إدارية'],
+    datasets: [{
+      label: 'التكلفة بالمليون ريال',
+      data: [2.88, 2.5, 1.2, 0.8, 0.62],
+      backgroundColor: [teal, tealDeep, amber, rose, muted],
+      borderRadius: 6,
+      barThickness: 40
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: 'rgba(232, 240, 237, 0.05)' }, ticks: { callback: v => v + 'M' } },
+      y: { grid: { display: false } }
+    }
+  }
+});
+
+// 11. Scenarios comparison
+new Chart(document.getElementById('chartScenarios'), {
+  type: 'bar',
+  data: {
+    labels: ['متحفظ', 'واقعي', 'متفائل'],
+    datasets: [
+      {
+        label: 'الإيرادات',
+        data: [42, 78, 115],
+        backgroundColor: [rose, amber, teal],
+        borderRadius: 6,
+        barThickness: 50
+      },
+      {
+        label: 'صافي الربح',
+        data: [8, 23.4, 38],
+        backgroundColor: ['rgba(232, 122, 107, 0.4)', 'rgba(245, 179, 66, 0.4)', 'rgba(77, 212, 172, 0.4)'],
+        borderRadius: 6,
+        barThickness: 50
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom', labels: { padding: 12, font: { size: 12 } } }
+    },
+    scales: {
+      y: { grid: { color: 'rgba(232, 240, 237, 0.05)' }, ticks: { callback: v => v + 'M' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// 12. Phases costs
+new Chart(document.getElementById('chartPhases'), {
+  type: 'doughnut',
+  data: {
+    labels: ['المرحلة 1', 'المرحلة 2', 'المرحلة 3', 'المرحلة 4'],
+    datasets: [{
+      data: [2.0, 2.5, 2.0, 1.5],
+      backgroundColor: [tealDeep, teal, amber, rose],
+      borderWidth: 0
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom', labels: { padding: 12, font: { size: 12 } } }
+    }
+  }
+});
+
+// 13. Risks scatter (probability vs impact)
+new Chart(document.getElementById('chartRisks'), {
+  type: 'scatter',
+  data: {
+    datasets: [
+      {
+        label: 'بطء التبنّي',
+        data: [{x: 60, y: 80}],
+        backgroundColor: rose,
+        pointRadius: 14
+      },
+      {
+        label: 'منافس دولي',
+        data: [{x: 50, y: 75}],
+        backgroundColor: rose,
+        pointRadius: 14
+      },
+      {
+        label: 'تأخر التطوير',
+        data: [{x: 55, y: 55}],
+        backgroundColor: amber,
+        pointRadius: 12
+      },
+      {
+        label: 'تخلف السداد',
+        data: [{x: 30, y: 45}],
+        backgroundColor: amber,
+        pointRadius: 10
+      },
+      {
+        label: 'تعارض داخلي',
+        data: [{x: 40, y: 50}],
+        backgroundColor: amber,
+        pointRadius: 11
+      },
+      {
+        label: 'سلسلة التبريد',
+        data: [{x: 20, y: 70}],
+        backgroundColor: teal,
+        pointRadius: 10
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom', labels: { padding: 8, font: { size: 11 }, boxWidth: 10 } }
+    },
+    scales: {
+      x: {
+        title: { display: true, text: 'الاحتمالية %', color: '#b8c8c2' },
+        grid: { color: 'rgba(232, 240, 237, 0.05)' },
+        min: 0, max: 100
+      },
+      y: {
+        title: { display: true, text: 'الأثر %', color: '#b8c8c2' },
+        grid: { color: 'rgba(232, 240, 237, 0.05)' },
+        min: 0, max: 100
+      }
+    }
+  }
+});
+</script>
+
+</body>
+</html>
